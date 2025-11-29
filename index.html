@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Market Wagon | Specialized Event Logistics & Supply</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #004d40;
+            --secondary-color: #ff9800;
+            --background-light: #f4f6f9;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Global Structure --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 3.5em;
+        }
+
+        h2 {
+            font-size: 2.5em;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        /* --- Header/Nav (Responsive Styles) --- */
+        .header {
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .nav-links .btn {
+            padding: 10px 20px;
+            margin-top: 0;
+            font-size: 1em;
+            margin-left: 40px;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 2em;
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%);
+            padding: 120px 0;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            background-color: var(--background-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Dashboard Demo Section --- */
+        .dashboard-demo {
+            padding: 100px 0;
+        }
+        
+        .dashboard-container {
+            background-color: #2c3e50;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: left;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-status {
+            display: flex;
+            gap: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            flex-direction: column;
+            color: #2ecc71;
+        }
+
+        .status-item span {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* --- Animated Demo Lines --- */
+        .demo-line {
+            height: 10px;
+            background-color: var(--secondary-color);
+            margin: 10px 0;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease-out;
+            animation: delivery-track 5s infinite alternate;
+        }
+
+        .demo-line-2 { animation-delay: 0.5s; }
+        .demo-line-3 { animation-delay: 1s; }
+
+        @keyframes delivery-track {
+            0% { width: 10%; }
+            100% { width: 95%; }
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .footer-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+        
+        /* === MOBILE RESPONSIVENESS === */
+        @media (max-width: 768px) {
+            
+            /* Navbar Toggle */
+            .menu-toggle {
+                display: block;
+                z-index: 1001; 
+            }
+            
+            .container {
+                padding: 0 15px; 
+            }
+            
+            section {
+                padding: 60px 0; 
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                border-top: 1px solid var(--background-light);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                margin: 10px 0;
+                padding: 10px 20px;
+                text-align: center;
+                width: 100%;
+                border-bottom: 1px solid var(--background-light);
+                margin-left: 0;
+            }
+
+            .nav-links .btn {
+                margin: 20px auto 0;
+            }
+            
+            /* Hero Section Mobile Adjustments */
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5em; 
+            }
+            
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            /* Further padding reduction for very small phones */
+            @media (max-width: 480px) {
+                .btn {
+                    padding: 12px 20px;
+                    font-size: 1em;
+                    display: block; 
+                    margin-top: 15px;
+                }
+                .hero h1 {
+                    font-size: 2em;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">The Market Wagon</a>
+            
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#features">Features</a>
+                <a href="services.html">Services</a>
+                <a href="success.html">Case Studies</a>
+                <a href="about.html">About</a>
+                <a href="portal.html" class="btn btn-secondary" id="client-login">Client Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Flawless Event Logistics. On-Time. Every Time.</h1>
+                <p>Specialized B2B supply, staffing, and logistics for large-scale events, Mahals, and corporate functions. Reduce complexity, guarantee delivery.</p>
+                <a href="estimate.html" class="btn btn-primary">
+                    Start Planning: Use Service Configurator →
+                </a>
+                <a href="#dashboard" class="btn btn-secondary">
+                    View Real-Time Dashboard Demo
+                </a>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Our World-Class Logistics Toolkit</h2>
+            <p>We provide the specialized technology and staff required for high-volume, high-stakes events.</p>
+            <div class="features-grid">
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-Time Dashboard Demo</h3>
+                    <p>Simulate end-to-end inventory, fleet, and staff tracking. See your event logistics unfold in real-time, assuring you of control and transparency.</p>
+                    <a href="#dashboard" style="color: var(--secondary-color); font-weight: bold;">Watch Demo Below →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Staffing & Supply Configurator</h3>
+                    <p>Instantly estimate the exact volume of supplies and required servant staff (servers, cooks, drivers) based on your guest count and event type.</p>
+                    <a href="estimate.html" style="color: var(--secondary-color); font-weight: bold;">Calculate Needs Now →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure B2B Client Portal</h3>
+                    <p>A dedicated, secure section for existing clients to manage contracts, review detailed invoices, and confirm scheduling details effortlessly.</p>
+                    <a href="portal.html" style="color: var(--secondary-color); font-weight: bold;">Client Login →</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <section id="dashboard" class="dashboard-demo">
+        <div class="container">
+            <h2>Live Logistics: Your Peace of Mind</h2>
+            <p>Our real-time tracking gives event planners 100% visibility from warehouse to venue.</p>
+            
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <div>
+                        <h3>Event: Grand Corporate Gala (4,500 Guests)</h3>
+                        <p>Status: **Delivery Phase 2/3 - In Progress**</p>
+                    </div>
+                    <div class="dashboard-status">
+                        <div class="status-item"><span>98%</span> Items Received</div>
+                        <div class="status-item"><span>12/12</span> Trucks On Route</div>
+                        <div class="status-item"><span>150</span> Staff Checked In</div>
+                    </div>
+                </div>
+                
+                <p style="color: white; margin-bottom: 5px;">Truck #145 (Perishables):</p>
+                <div class="demo-line" id="line-1"></div>
+                <p style="color: white; margin-bottom: 5px;">Staff Transport (Servers):</p>
+                <div class="demo-line demo-line-2" id="line-2"></div>
+                <p style="color: white; margin-bottom: 5px;">Equipment Setup Crew:</p>
+                <div class="demo-line demo-line-3" id="line-3"></div>
+
+                <a href="contact.html" class="btn btn-primary" style="margin-top: 30px;">Request a Full Demo Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: var(--background-light);">
+        <div class="container">
+            <h2>A Complete B2B Event Ecosystem</h2>
+            <p>From initial planning to final breakdown, we manage every moving part so you can focus on your guests.</p>
+            <div class="features-grid">
+                 <div class="feature-card" style="text-align: center;"><h3>Staffing Solutions</h3><p>Vetted, trained, and managed servant services.</p></div>
+                 <div class="feature-card" style="text-align: center;"><h3>Inventory & Supply</h3><p>High-volume, time-sensitive goods delivery.</p></div>
+                 <div class="feature-card" style="text-align: center;"><h3>Transport & Fleet</h3><p>Specialized logistics and cold-chain capacity.</p></div>
+                 <div class="feature-card" style="text-align: center;"><h3>Setup & Operations</h3><p>Load-in, staging, and post-event auditing.</p></div>
+            </div>
+            <a href="services.html" class="btn btn-secondary">Explore All 18 Service Details →</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <div class="footer-logo">The Market Wagon</div>
+                <p>&copy; 2025 Market Wagon Logistics. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services Overview</a>
+                <a href="success.html">Case Studies</a>
+                <a href="estimate.html">Configurator</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dashboard Animation Script
+            function animateDashboard() {
+                const lines = document.querySelectorAll('.demo-line');
+                lines.forEach(line => {
+                    line.style.animation = 'none';
+                    void line.offsetWidth; 
+                });
+                setTimeout(() => {
+                    lines.forEach(line => {
+                        if (line.id === 'line-2') {
+                             line.style.animation = 'delivery-track 5s infinite alternate 0.5s';
+                        } else if (line.id === 'line-3') {
+                             line.style.animation = 'delivery-track 5s infinite alternate 1s';
+                        } else {
+                            line.style.animation = 'delivery-track 5s infinite alternate';
+                        }
+                    });
+                }, 100); 
+            }
+            animateDashboard();
+
+            // Responsive Toggle Script (For Mobile Menu)
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close the menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

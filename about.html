@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | The Market Wagon</title>
+    <style>
+        /* --- Shared Global Styles --- */
+        :root {
+            --primary-color: #004d40;
+            --secondary-color: #ff9800;
+            --background-light: #f4f6f9;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: white;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 0;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* --- Header/Nav (Responsive Styles) --- */
+        .header {
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            height: 70px; /* Ensure space */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links .btn {
+            margin-left: 40px;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 2em;
+            color: var(--primary-color);
+        }
+
+        /* --- About Specific Styles --- */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .about-header h1 {
+            font-size: 3em;
+            color: var(--primary-color);
+        }
+
+        .content-block {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+            text-align: left;
+        }
+
+        .content-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .image-placeholder {
+            flex: 1;
+            height: 300px;
+            background-color: var(--background-light);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #7f8c8d;
+            box-shadow: var(--shadow-light);
+            text-align: center; 
+        }
+
+        .text-content h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Footer styles matching others */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* === MOBILE RESPONSIVENESS === */
+        @media (max-width: 768px) {
+            
+            /* Navbar Toggle */
+            .menu-toggle {
+                display: block;
+                z-index: 1001; 
+            }
+            
+            .container {
+                padding: 0 15px; 
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                border-top: 1px solid var(--background-light);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                margin: 10px 0;
+                padding: 10px 20px;
+                text-align: center;
+                width: 100%;
+                border-bottom: 1px solid var(--background-light);
+                margin-left: 0;
+            }
+
+            .nav-links .btn {
+                margin: 20px auto 0;
+            }
+
+            /* About Content Stacking */
+            .content-block, 
+            .content-block:nth-child(even) {
+                flex-direction: column; 
+            }
+            .image-placeholder {
+                height: 250px;
+                width: 100%;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">The Market Wagon</a>
+            
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="services.html">Services</a>
+                <a href="success.html">Case Studies</a>
+                <a href="estimate.html">Configurator</a>
+                <a href="portal.html" class="btn btn-secondary">Client Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-header">
+                <h1>The Backbone of Large-Scale Events</h1>
+                <p>Learn about our commitment to reliability, scale, and B2B excellence.</p>
+            </div>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h2>Our Mission: Precision at Scale</h2>
+                    <p>The Market Wagon was founded to fill a critical gap in the event industry: providing truly reliable, high-volume logistics capable of handling Mahals, large corporate conventions, and public sector events. We don't just deliver; we manage the entire supply chain and staffing requirement, treating logistics as a core function of your event success.</p>
+                    <p>Our focus is exclusively B2B, meaning our systems and protocols are built for the complex demands of professional event planners, not single-use clients.</p>
+                </div>
+                <div class="image-placeholder">
+                    
+                </div>
+            </div>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h2>Vetted Staff & Compliance</h2>
+                    <p>Staffing for events of this scale requires more than just manpower. We provide highly trained servant staff, from drivers with certified cold-chain experience to on-site setup managers. Every member of our team is vetted and trained in high-pressure, time-sensitive environments, ensuring seamless integration with your event timeline.</p>
+                </div>
+                <div class="image-placeholder">
+                    
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="contact.html" class="btn btn-secondary">Speak to our Logistics Experts →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">The Market Wagon</div>
+            <p>&copy; 2025 Market Wagon Logistics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Responsive Toggle Script (For Mobile Menu)
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close the menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
